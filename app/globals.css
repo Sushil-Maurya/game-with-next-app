@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* === Theme Definitions === */
 
+/* Default (Light Theme) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --prim-color: #00a2ff;
+  --prim-light: #dbeafe;
+  --body-color: #e8edf1;
+  --bg-color: #ffffff;
+  --light-border: #0ea5ea;
+  --white: #fff;
+  --black: #000;
+  --text-light: #f5f5f5;
+  --text: #344161;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark Theme */
+:root[data-theme="dark"] {
+  --prim-color: #58a6ff;
+  --prim-light: #1e293b;
+  --body-color: #0f172a;
+  --bg-color: #020617;
+  --light-border: #1e3a8a;
+  --white: #000;
+  --black: #fff;
+  --text-light: #ccc;
+  --text: #e2e8f0;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* === Base Styles === */
+body,html{
+  background-color: var(--bg-color);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* Reusable classes */
+.card {
+  background-color: var(--bg-color);
+  color: var(--text);
+  border: 1px solid var(--light-border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.btn {
+  background-color: var(--prim-color);
+  color: var(--white);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+/* Hide spinner arrows in Chrome, Safari, Edge, Opera */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Hide spinner arrows in Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }
